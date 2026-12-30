@@ -3,7 +3,7 @@
 print("\n=== ⚾️ 숫자 야구 게임 ⚾️ ===\n")
 print("정답 생성 중 ...\n")
 
-#TODO 1 : 랜덤 정답 생성 & 변수 설정
+# TODO 1 : 랜덤 정답 생성 & 변수 설정
 import random
 def get_random(maximum=9):
     return random.randint(0, maximum)
@@ -19,12 +19,12 @@ print("정답 생성 완료\n")
 
 Turns = []
 
-# TODO 2 : 턴 계산 (함수)
+# TODO 2 : 턴 계산
 def add_turn(Turns, t):
     Turns += {t}
     return Turns
 
-# TODO 3 : 입력 받기 (함수)
+# TODO 3 : 입력 받기
 def get_choices(t):
     while True:
         print(f"👽 : {t}번째 턴입니다.")
@@ -38,15 +38,8 @@ def get_choices(t):
             continue
     return Choices
 
-# 게임 진행
-for t in range(1,6):
-    Turns = add_turn(Turns, t)      # TODO 2 부르기
-    Choices = get_choices(t)        # TODO 3 부르기
-
-# TODO 4 :  정답과 비교
-    if Answer == Choices:
-        break
-
+# TODO 4 : 정답과 비교
+def get_results(Answer, Choices):
     Results = []
     for i in range(0,5):
         if Choices[i] == Answer[i]:
@@ -55,6 +48,17 @@ for t in range(1,6):
             Results += "x"
         else:
             Results += "B"
+    return Results
+
+# 5턴 반복
+for t in range(1,6):
+    Turns = add_turn(Turns, t)
+    Choices = get_choices(t)
+
+    if Answer == Choices:
+        break
+
+    Results = get_results(Answer, Choices)
 
 # TODO 5 : 이번 턴 결과 출력
     print("\n👽 : 이번 턴 결과는", *Results, "입니다.")
