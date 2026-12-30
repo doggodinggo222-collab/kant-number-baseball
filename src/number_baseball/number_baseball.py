@@ -8,17 +8,24 @@ import random
 def get_random(maximum=9):
     return random.randint(0, maximum)
 
-Answer = []
+def make_answer():
+    Answer = []
+    for i in range(0,5):
+        Answer += str(get_random(9))
+    return Answer
 
-for i in range(0,5):
-    Answer += str(get_random(9))
+Answer = make_answer()
 print("정답 생성 완료\n")
 
 Turns = []
 
 # TODO 2 : 턴 계산
-for t in range(1,6):
+def add_turn(Turns, t):
     Turns += {t}
+    return Turns
+
+for t in range(1,6):
+    Turns = add_turn(Turns, t)
 
 # TODO 3 : 입력 받기
     while True:
