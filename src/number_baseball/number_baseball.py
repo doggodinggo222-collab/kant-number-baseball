@@ -50,7 +50,9 @@ def get_results(Answer, Choices):
             Results += "B"
     return Results
 
-# 5턴 반복
+def print_results(Results):
+    print("\n👽 : 이번 턴 결과는", *Results, "입니다.")
+
 for t in range(1,6):
     Turns = add_turn(Turns, t)
     Choices = get_choices(t)
@@ -61,8 +63,7 @@ for t in range(1,6):
     Results = get_results(Answer, Choices)
 
 # TODO 5 : 이번 턴 결과 출력
-    print("\n👽 : 이번 턴 결과는", *Results, "입니다.")
-
+    print_results(Results)
 # TODO 6 : 전체 결과 출력
 if len(Turns) == 5 and Choices != Answer:
     print("\n👽 : 턴이 모두 소모되었습니다. YOU LOSE... 정답: ", *Answer)
