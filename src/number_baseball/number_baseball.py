@@ -19,15 +19,13 @@ print("정답 생성 완료\n")
 
 Turns = []
 
-# TODO 2 : 턴 계산
+# TODO 2 : 턴 계산 (함수)
 def add_turn(Turns, t):
     Turns += {t}
     return Turns
 
-for t in range(1,6):
-    Turns = add_turn(Turns, t)
-
-# TODO 3 : 입력 받기
+# TODO 3 : 입력 받기 (함수)
+def get_choices(t):
     while True:
         print(f"👽 : {t}번째 턴입니다.")
         Choices = []
@@ -38,6 +36,12 @@ for t in range(1,6):
             break
         else:
             continue
+    return Choices
+
+# 게임 진행
+for t in range(1,6):
+    Turns = add_turn(Turns, t)      # TODO 2 부르기
+    Choices = get_choices(t)        # TODO 3 부르기
 
 # TODO 4 :  정답과 비교
     if Answer == Choices:
